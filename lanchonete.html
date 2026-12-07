@@ -7,29 +7,61 @@
 </head>
 <body>
     <script>
+        let precoCoxinha = 7
+        let precoSuco = 6
+        let precoPaoQueijo = 3.5
+
+        function pulaLinha() {
+        document.write("<br>");
+        }
+        function mostra(frase) {
+        document.write(frase);
+        pulaLinha();
+        }
+
+        function calculaSubTotal(preco, quantidade){
+            return preco = (preco * quantidade);
+        }
+        function aplicaDescontoValor(valor, percentual){
+            return valor - (valor * percentual / 100);
+        }
+        function calculaTroco(valorPago, valorTotal){
+            return valorPago = (valorTotal - valorPago);
+        }
+
+        let nomeCliente = prompt("Informe seu nome:");
+        let qtdCoxinha= prompt(nomeCliente + ", Quantidade de coxinha:");  
+        let qtdSuco = prompt(nomeCliente + ", Quantidade de suco:");
+        let qtdPaoQueijo = prompt(nomeCliente + ", Quantidade de pão de queijo:"); 
         
+
+        let subTotalCoxinha = calculaSubTotal (precoCoxinha, qtdCoxinha);  
+        let subTotalsuco = calculaSubTotal (precoSuco, qtdSuco);  
+        let subTotalPaoQueijo = calculaSubTotal (precoPaoQueijo, qtdPaoQueijo);  
+
+        let valorTotal = subTotalCoxinha + subTotalsuco + subTotalPaoQueijo;
+        let valorTotalComDesconto = aplicaDescontoValor (valorTotal, 20);
+
+        let valorPago = prompt ("Você pagara: " + valorTotal + " com desconto, será: " + valorTotalComDesconto + " Quanto você irá pagar?");
+
+        trocoCliente = calculaTroco(valorTotalComDesconto, valorPago);
+
+        mostra("Pedido de: " + nomeCliente);
+        pulaLinha();
+        mostra("Coxinhas: " + subTotalCoxinha);
+        pulaLinha();
+        mostra("Sucos: " + subTotalsuco);
+        pulaLinha();
+        mostra("Pães de queijo: " + subTotalPaoQueijo);
+        pulaLinha();
+        mostra("Total do pedido:" + valorTotal);
+        pulaLinha();
+        mostra("Total com 20% de desconto: " + valorTotalComDesconto);
+        pulaLinha();
+        mostra("Valor pago: " + valorPago);
+        pulaLinha();
+        mostra("Troco: " + trocoCliente);
+
     </script>
-    <form action="" method="post">
-
-        <label for="nome">Qual seu nome:</label>
-        <input type="text">
-        <p></p>
-
-        <label for="coixina">Quantas coisinhas você quer?</label>
-        <input type="number">
-        <p></p>
-
-        <label for="suco">Quantos sucos você quer?</label>
-        <input type="number">
-        <p></p>
-
-        <label for="queijo">Quantos Pães de queijo você quer?</label>
-        <input type="number">
-        <p></p>
-
-        <label for=""></label>
-
-    </form>
-    
 </body>
 </html>
